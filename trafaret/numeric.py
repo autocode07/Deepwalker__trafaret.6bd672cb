@@ -134,9 +134,6 @@ class Float(Trafaret):
     def __le__(self, lte):
         return type(self)(gte=self.gte, lte=lte, gt=self.gt, lt=self.lt)
 
-    def __gt__(self, gt):
-        return type(self)(gte=self.gte, lte=self.lte, gt=gt, lt=self.lt)
-
     def __ge__(self, gte):
         return type(self)(gte=gte, lte=self.lte, gt=self.gt, lt=self.lt)
 
