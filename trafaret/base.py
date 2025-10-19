@@ -632,31 +632,14 @@ class DateTime(Trafaret):
 
     def __init__(self, format='%Y-%m-%d %H:%M:%S'):
         self._format = format
-
     def _check(self, value):
-        if isinstance(value, datetime):
-            return value
-
-        try:
-            extracted_datetime = datetime.strptime(value, self._format)
-        except ValueError:
-            self._failure(
-                'value does not match format %s' % self._format,
-                value=value,
-                code=codes.DOES_NOT_MATCH_FORMAT
-            )
-        except TypeError:
-            self._failure(
-                'value cannot be converted to datetime',
-                value=value,
-                code=codes.IS_NOT_CONVERTIBLE_TO_DATETIME
-            )
-        else:
+        """TODO: Implement this function"""
+        pass
             return extracted_datetime
 
     def check_and_return(self, value):
-        self._check(value)
-        return value
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         return '<DateTime {}>'.format(self._format)

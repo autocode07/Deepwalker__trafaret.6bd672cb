@@ -52,7 +52,7 @@ class NumberMeta(TrafaretMeta):
 
 
 @py3metafix
-class Float(Trafaret):
+class Float():
     """
     Tests that value is a float or a string that is convertable to float.
 
