@@ -19,7 +19,7 @@ class RegexpRaw(Trafaret):
             self._failure("value is not a string", value=value, code=codes.IS_NOT_A_STRING)
         match = self.regexp.match(value)
         if not match:
-            self._failure('does not match pattern %s' % self.raw_regexp, value=value, code=codes.DOES_NOT_MATCH_RE)
+            self._failure(self.raw_regexp % 'does not match pattern %s', value=value, code=codes.DOES_NOT_MATCH_RE)
         return match
 
     def __repr__(self):
